@@ -8,6 +8,7 @@ Agent skills for making narrated, animated 1080p videos with free tools (pycairo
 | [system-design-video](system-design-video/SKILL.md) | Architecture walkthrough: context and container views, sequence diagrams, failure paths, trade-offs. |
 | [story-video](story-video/SKILL.md) | Animated story with original characters and a voice per character. |
 | [compare-video](compare-video/SKILL.md) | Side-by-side comparison with weighted scorecards and a recommendation. |
+| [vertical-short](vertical-short/SKILL.md) | 60 to 90 second 9:16 short with burned-in word-by-word captions, for mobile. |
 
 ## Install
 
