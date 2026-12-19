@@ -4,6 +4,16 @@ All notable changes to the skills and the shared core are recorded here.
 Each skill carries a `version:` in its frontmatter, bumped with the core
 version it was synced against.
 
+## Unreleased — migration step 9 (pin and tag)
+
+- `shared/versions.md` is the pin record for core 1.0.0: measured
+  versions only (Kokoro model SHA-256s included), UNTESTED labels kept
+  for Node 20 LTS, Remotion's default browser download and font pins.
+- Tag `core-1.0.0`: prepared but **not created** — the agent's GitHub
+  connector has no tag-creation tool. Create it manually on the merge
+  commit once steps 4–9 have merged and `sync_core.py --check` is green
+  (commands in `shared/versions.md`).
+
 ## Unreleased — migration step 8 (QA + provenance backfill)
 
 - `shared/qa-template.md` extracted from CORE §4 and vendored into

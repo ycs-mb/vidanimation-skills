@@ -85,3 +85,17 @@ this machine. Default browser download path therefore UNTESTED here.
 
 Inter and Playfair Display: system fonts on the smoke machine, version
 not recorded — UNTESTED as a pin. Licence lines in `assets.md`.
+
+## Pin and tag (core 1.0.0)
+
+This file is the pin record for `core_version: 1.0.0`. Tag
+`core-1.0.0` should point at the commit where migration steps 4–9 have
+all merged and `python3 tools/sync_core.py --check` is green. The
+GitHub connector available to the agent has no tag-creation tool
+(checked 2026-12-19: `list_tags`/`get_tag` exist, no create), so the
+tag is a manual step after the stack merges:
+
+```bash
+git tag -a core-1.0.0 -m "Shared core 1.0.0" <merge-commit>
+git push origin core-1.0.0
+```

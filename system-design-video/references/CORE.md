@@ -30,11 +30,12 @@ core 1.0.0:
    stay local-only**, described in `assets.md` and not committed, until
    their licences are confirmed.
 
-Migration status: steps 1–5 have landed or are in the stacked PRs (core,
-sync tooling, routing, spec deduplication, unified script/timeline
-builder). Smoke tests, editorial fixes, QA backfill and dependency
-pinning follow as steps 6–9. Where a skill's local copy disagrees with
-this core, this core wins.
+Migration status: steps 1–3 merged; steps 4–9 (spec deduplication,
+unified script/timeline builder, per-engine smoke tests, editorial
+fixes, QA backfill, dependency pinning) are in stacked PRs. Tag
+`core-1.0.0` is created manually on the merge commit (see
+`versions.md`). Where a skill's local copy disagrees with this core,
+this core wins.
 
 ## Contract
 
