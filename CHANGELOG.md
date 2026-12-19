@@ -4,6 +4,20 @@ All notable changes to the skills and the shared core are recorded here.
 Each skill carries a `version:` in its frontmatter, bumped with the core
 version it was synced against.
 
+## Unreleased — migration step 4 (deduplicate specs)
+
+- Deleted local copies of core numbers (palette, Kokoro voice/speed,
+  pacing, loudness, encode, deliverables, QA, writing rules) from all
+  eight `SKILL.md` files; each now points at `references/CORE.md`
+  sections, with deliberate differences kept only as named Overrides
+  (story voices/warm backgrounds, vertical pacing/no-CTA, editorial
+  palette/captions/CTA, Manim background/vertical override).
+- Applied resolved values: loudness target replaces peak normalisation;
+  Motion Canvas uses landscape pacing, core palette tokens and core AAC
+  bitrate (former example colours and higher bitrate retired).
+- Explainer no longer points at an external reference build; the
+  in-repo reference build lands in step 6.
+
 ## Core 1.0.0 — 2026-12-19
 
 Migration steps 1–3 of the shared-core proposal (docs only):
@@ -24,6 +38,6 @@ Migration steps 1–3 of the shared-core proposal (docs only):
   `editorial-explainer-short`; vertical Manim/story as flagged overrides;
   MIT licence with local-only presenter/SFX assets.
 
-Steps 4–9 (deduplicating local specs, unifying builders on the timeline
-schema, per-engine smoke tests, editorial fixes, QA backfill, dependency
-pinning) follow as separate changes.
+Steps 5–9 (unifying builders on the timeline schema, per-engine smoke
+tests, editorial fixes, QA backfill, dependency pinning) follow as
+separate changes.
