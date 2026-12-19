@@ -9,7 +9,7 @@ Agent skills for making narrated, animated 1080p videos with free tools (pycairo
 | [story-video](story-video/SKILL.md) | Animated story with original characters and a voice per character. |
 | [compare-video](compare-video/SKILL.md) | Side-by-side comparison with weighted scorecards and a recommendation. |
 | [vertical-short](vertical-short/SKILL.md) | 60 to 90 second 9:16 short with burned-in word-by-word captions, for mobile. |
-| [editorial-explainer-short](editorial-explainer-short/SKILL.md) | 9:16 editorial Short in a dot-grid paper, neo-brutalist style with crimson serif captions and a 6-pose presenter (Remotion). |
+| [editorial-explainer-short](editorial-explainer-short/SKILL.md) | 9:16 editorial Short in a dot-grid paper, neo-brutalist style with crimson serif captions and a 6-pose presenter (Remotion). Experimental until its smoke test passes with real poses/SFX/fonts recorded in `assets.md`. |
 | [manim-video](manim-video/SKILL.md) | 3Blue1Brown-style animation with ManimGL (3b1b/manim), timed to a Kokoro voiceover. |
 | [motion-canvas-video](motion-canvas-video/SKILL.md) | Vector animation in TypeScript with Motion Canvas, timed to a Kokoro voiceover. |
 

@@ -4,6 +4,20 @@ All notable changes to the skills and the shared core are recorded here.
 Each skill carries a `version:` in its frontmatter, bumped with the core
 version it was synced against.
 
+## Unreleased — migration step 7 (editorial fixes)
+
+- Draft §5 items 1–13 applied to `editorial-explainer-short`: dot grid
+  24 px, borders 3 px / shadows 6 px, presenter 360 wide at right 140 /
+  bottom 160, caption right 140, beats retimed to 75 s, lip-sync
+  de-claimed (static poses at cue starts, timed caption chunks), Kokoro
+  VO via core builder, core deliverables/QA/sources, assets.md
+  pre-render gate, Inter + Playfair Display Italic pinned, Remotion
+  licence check, triple CTA fenced as an override.
+- `assets.md`: per-pose and per-SFX rows (licences TBD, local-only).
+- README marks editorial experimental: the step-6 Remotion smoke
+  rendered with a placeholder presenter, so the gate (smoke with real
+  poses/SFX/fonts in assets.md) is not yet met.
+
 ## Unreleased — migration step 6 (reference builds / smoke tests)
 
 - pycairo reference build in `explainer-video/examples/smoke/`
