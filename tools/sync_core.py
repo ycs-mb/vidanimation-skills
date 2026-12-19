@@ -20,6 +20,16 @@ from pathlib import Path
 
 CORE_VERSION = "1.0.0"
 CORE_FILES = ["CORE.md", "timeline.schema.json", "tokens.json"]
+# Code vendored from tools/ (step 5): the audio builder, so a copied skill
+# folder can run the audio step without the repo.
+CODE_FILES = ["audio_builder.py"]
+CODE_HEADER = (
+    "# GENERATED from tools/audio_builder.py (core_version: "
+    + CORE_VERSION
+    + ") by tools/sync_core.py.\n"
+    "# Do not edit this copy. Edit tools/audio_builder.py and re-run "
+    "the sync.\n\n"
+)
 GENERATED_HEADER = (
     "<!-- GENERATED from shared/CORE.md (core_version: "
     + CORE_VERSION
@@ -47,6 +57,14 @@ def expected_content(root: Path, name: str) -> str:
     return text
 
 
+def expected_code_content(root: Path, name: str) -> str:
+    text = (root / "tools" / name).read_text(encoding="utf-8")
+    if text.startswith("#!"):
+        shebang, _, rest = text.partition("\n")
+        return shebang + "\n" + CODE_HEADER + rest
+    return CODE_HEADER + text
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -64,9 +82,10 @@ def main() -> int:
 
     problems: list[str] = []
     for skill in skills:
-        for name in CORE_FILES:
+        for name in CORE_FILES + CODE_FILES:
             target = skill / "references" / name
-            expected = expected_content(root, name)
+            expected = (expected_content(root, name) if name in CORE_FILES
+                        else expected_code_content(root, name))
             if args.check:
                 if not target.exists():
                     problems.append(f"missing: {target.relative_to(root)}")
@@ -86,7 +105,7 @@ def main() -> int:
             print("run: python tools/sync_core.py", file=sys.stderr)
             return 1
         print(
-            f"ok: {len(skills)} skills x {len(CORE_FILES)} core files "
+            f"ok: {len(skills)} skills x {len(CORE_FILES) + len(CODE_FILES)} core files "
             f"in sync (core_version {CORE_VERSION})"
         )
     return 0

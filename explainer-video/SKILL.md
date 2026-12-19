@@ -39,14 +39,17 @@ replaces.
    in `references/CORE.md` §3.2 (speaker always present; `narrator` is the
    default). Give a separate TTS string only where the voice would misread
    a term (for example "sequel light" for SQLite, "launch D" for launchd).
-4. **Generate audio first** (`python build.py audio`) per
-   `references/CORE.md` §3.4 (landscape pacing profile, loudness target)
-   and §3.3 (schema timeline). No local peak-normalisation rule: loudness
-   is measured and set per core.
-5. **Draw scenes timed to the cues.** Each scene function is
-   `scene(g, t, cue, dur)`: elements appear when their narration line
-   starts (`p(t, cue[i])` ease-out progress), so edits to the script
-   re-time the animation automatically.
+4. **Generate audio first** with the vendored builder:
+   `python references/audio_builder.py script.py --out-dir build`
+   (landscape profile is the default; `--mode kokoro` for a real build,
+   estimated mode is smoke-only and must not ship). It emits the schema
+   timeline, SRT and voice track per `references/CORE.md` §3.3–§3.4;
+   loudness is measured/set per core, no local peak rule.
+5. **Draw scenes timed to the cues** using `examples/smoke/timeline_loader.py`
+   (the pycairo adapter). Each scene function is `scene(g, t, cue, dur)`:
+   elements appear when their narration line starts (`p(t, cue[i])`
+   ease-out progress), so edits to the script re-time the animation
+   automatically.
 6. **Render** (`python build.py video`): render scenes in parallel to raw
    BGRA frames piped into ffmpeg, concat the segments, then mux narration,
    SRT subtitle track and fast-start flag, all per `references/CORE.md`

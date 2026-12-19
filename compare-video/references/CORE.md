@@ -30,12 +30,11 @@ core 1.0.0:
    stay local-only**, described in `assets.md` and not committed, until
    their licences are confirmed.
 
-Migration status: this core landed in steps 1–3 (core, sync tooling,
-routing). Deduplicating the local spec copies inside each `SKILL.md`,
-unifying builders on the timeline schema, smoke tests, editorial fixes,
-QA backfill and dependency pinning follow as separate steps (4–9); until
-then, where a skill's local copy disagrees with this core, this core wins
-and the disagreement is a bug to fix in step 4.
+Migration status: steps 1–5 have landed or are in the stacked PRs (core,
+sync tooling, routing, spec deduplication, unified script/timeline
+builder). Smoke tests, editorial fixes, QA backfill and dependency
+pinning follow as steps 6–9. Where a skill's local copy disagrees with
+this core, this core wins.
 
 ## Contract
 
@@ -221,6 +220,18 @@ Invariants the audio builder must guarantee (checked in QA):
 | ManimGL | per-scene `cues[].start`, `duration` | Replaces today's `T[key].cues`/`T[key].duration`; `CueScene.at(i)`/`finish()` unchanged in shape; one `audio/<key>.wav` per scene still allowed, sliced from the master track |
 | Motion Canvas | per-scene `start`, `duration`, `cues[].start` | Replaces today's `{start, duration, cues:[floats]}`; `cues.ts` helper reads the same fields. **[resolved: `[cue]` markers in the script are retired — cues are narration lines, as in every other skill]** |
 | Remotion (editorial) | `cues[]` + `words[]` + `pose` | Caption chunks = word groups of 3–6 with hinge words marked in `script.md`; pose switches at cue starts; frames = `round(seconds * 30)` |
+
+The canonical builder is `tools/audio_builder.py`, vendored into every
+skill as `references/audio_builder.py` by `tools/sync_core.py` (same
+generated-copy rule as this file). It reads the §3.2 `SCENES`/`VOICES`
+(plus optional editorial `POSES`), synthesises with Kokoro, and emits
+`audio/voice.wav`, schema-1.0.0 `timeline.json` and the SRT. Its
+`--mode estimated` smoke path performs **no TTS** (labelled sine/silence,
+estimated durations) and must never ship; such timelines carry the
+extension fields `x_audio_mode: "estimated"` and `x_audio_warning`
+(unknown fields are ignored by consumers, §3.3 invariants; formalising
+the field is a schema-1.1 candidate). `--mode kokoro` fails loudly if
+the package or model files are missing — no silent fallback.
 
 ### 3.4 Audio spec
 

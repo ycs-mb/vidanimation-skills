@@ -38,19 +38,13 @@ Overrides at the end.
 
 ## Workflow
 
-1. **Script.** Write narration per scene as short sentences. Mark cue points with `[cue]`
-   where a visual change should land. Keep each scene 8 to 25 s.
-2. **Audio first** per `references/CORE.md` §3.4 (landscape pacing profile —
-   this skill's former shorter gaps are retired) and §3.3 timeline. Until the
-   step-5 adapter lands, the builder writes one `audio/voice.wav` and
-   `src/timeline.json` in the shape below; step 5 replaces it with the schema
-   timeline and retires `[cue]` markers.
-   ```json
-   {"intro": {"start": 0.0, "duration": 14.2, "cues": [0.0, 3.1, 7.8, 11.0]},
-    "flow":  {"start": 14.2, "duration": 19.6, "cues": [0.0, 4.4, 9.0, 15.2]}}
-   ```
-   Cue times are relative to the scene start. Scene durations must add up exactly to the
-   wav length (pad the last scene).
+1. **Script.** Write `script.md` then `script.py` in the unified 3-tuple
+   format (`references/CORE.md` §3.2). Cues are narration lines; `[cue]`
+   markers are retired. Keep each scene 8 to 25 s.
+2. **Audio first** with the vendored builder:
+   `python references/audio_builder.py script.py --out-dir build`
+   (landscape profile, core §3.3–§3.4). Put `timeline.json` in `src/` and
+   `voice.wav` in `audio/`.
 3. **Scaffold.** `npm init @motion-canvas@latest` in the work folder, then `npm install`.
    Put the wav in `audio/` and `timeline.json` in `src/`.
 4. **Project file** (`src/project.ts`):
@@ -65,32 +59,11 @@ Overrides at the end.
      audio,
    });
    ```
-5. **Cue helper** (`src/cues.ts`). Time is driven by timeline.json, not by editor time
-   events, so a re-recorded voiceover only needs a new JSON:
-   ```ts
-   import {waitFor} from '@motion-canvas/core';
-   import T from './timeline.json';
-
-   export function cues(key: keyof typeof T) {
-     const s = T[key];
-     let used = 0;                       // seconds this scene has spent so far
-     return {
-       // wait until cue i, given that `spent` seconds of animation already ran
-       *at(i: number) {
-         const gap = s.cues[i] - used;
-         if (gap > 0) { yield* waitFor(gap); used += gap; }
-       },
-       // run an animation and count its length
-       *run(dur: number, anim: Generator) { yield* anim; used += dur; },
-       *finish() {
-         const left = s.duration - used;
-         if (left > 0) yield* waitFor(left);
-       },
-     };
-   }
-   ```
-   Pass every tween through `run(dur, ...)` with the same duration you gave the tween,
-   so `used` stays accurate. Keep tween durations shorter than the gap to the next cue.
+5. **Cue helper:** copy `examples/smoke/src/cues.ts` to `src/cues.ts`. It
+   reads the schema timeline; time is driven by timeline.json, not editor
+   time events, so a re-recorded voiceover only needs a new JSON. Pass
+   every tween through `run(dur, ...)` with the same duration you gave the
+   tween, and keep tween durations shorter than the gap to the next cue.
 6. **Scene** (`src/scenes/intro.tsx`):
    ```tsx
    import {makeScene2D, Rect, Txt} from '@motion-canvas/2d';

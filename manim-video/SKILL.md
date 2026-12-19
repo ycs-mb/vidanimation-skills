@@ -55,13 +55,13 @@ replaces.
    value tracker sweeping, a matrix acting on a grid, a packet moving
    along a path.
 3. **Encode narration** in `script.py` in the unified format (core §3.2),
-   then **generate audio first** per core §3.4 (landscape profile),
-   emitting the schema timeline (core §3.3). One WAV per scene sliced
-   from the master track is allowed (core §3.3 Manim adapter).
+   then **generate audio first** with the vendored builder:
+   `python references/audio_builder.py script.py --out-dir build --scene-wavs`
+   (core §3.3–§3.4; `--mode kokoro` for a real build).
 4. **Write one ManimGL `Scene` class per storyboard scene** in
    `scenes.py`, built on a small base class that reads the schema
-   timeline (adapter shape in core §3.3; the reference build in
-   `examples/smoke/`, migration step 6, is the copyable version). In
+   timeline via `examples/smoke/cue_scene.py` (the Manim adapter, core
+   §3.3). In
    `construct`, wait until each cue before the animation tied to it,
    give that `self.play(...)` a `run_time` that fits before the next cue,
    and finish at the scene duration. A script edit re-times the video
