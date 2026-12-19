@@ -1,0 +1,32 @@
+# ManimGL project config for the manim-video smoke example
+# (core 1.0.0, step 6). ManimGL reads custom_config.yml from the
+# directory it is run in, so render from this folder (see README.md).
+# Values here override manimlib's default_config.yml; anything not
+# listed keeps the engine default.
+
+directories:
+  # Rendered video lands in build/videos/ next to the audio build,
+  # so the whole smoke output is one disposable folder.
+  base: "build"
+  subdirs:
+    output: "videos"
+
+camera:
+  # Core background token (CORE.md section 3.6). Never ship the
+  # ManimGL default #333333 (manim-video SKILL.md override).
+  background_color: "#0A0F1E"
+  background_opacity: 1.0
+  # Core landscape frame (CORE.md section 3.1): 1920x1080 at 30 fps.
+  # --hd selects the same size; fps stays here, not on the CLI
+  # (the --fps flag is broken in manimgl 1.7.2, see README.md).
+  resolution: (1920, 1080)
+  fps: 30
+
+resolution_options:
+  # What --hd means for this project.
+  high: (1920, 1080)
+
+text:
+  # Core font token (CORE.md section 3.6). If Inter is not installed,
+  # Pango falls back to a system sans; install Inter for real builds.
+  font: "Inter"

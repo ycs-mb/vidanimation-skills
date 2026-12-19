@@ -53,7 +53,8 @@ vertical 0.3/0.25/0.6 s.
 
 Loudness (CORE.md 3.4): -16 LUFS +-1, true peak <= -1.0 dBTP, measured
 with ffmpeg loudnorm, then linear gain only (no dynamic compression).
-``--normalize`` applies it to voice.wav; the same helpers
+``--normalize`` applies it to voice.wav and, with ``--scene-wavs``, the
+same shared gain to every scene WAV; the same helpers
 (``measure_loudness`` / ``linear_gain_db`` / ``apply_gain_db``) are meant
 to be re-run on the final mux, which is where the spec is measured.
 Estimated-mode audio is never normalized (gaining a test sine to -16 LUFS
@@ -603,6 +604,14 @@ def cmd_build(args) -> int:
                   "(never gain a test sine to -16 LUFS)", file=sys.stderr)
         else:
             report = normalize_file(out / "audio" / "voice.wav")
+            if args.scene_wavs:
+                # Same shared gain for every scene WAV (Manim muxes those,
+                # not the master); measuring per scene would drift levels.
+                for key in per_scene:
+                    scene_wav = out / "audio" / f"{key}.wav"
+                    tmp = scene_wav.with_suffix(".norm.wav")
+                    apply_gain_db(scene_wav, tmp, report["gain_db"])
+                    tmp.replace(scene_wav)
             print(f"loudness: {report['before']['input_i']:.2f} LUFS "
                   f"-> gain {report['gain_db']:+.2f} dB -> "
                   f"{report['after']['input_i']:.2f} LUFS, "

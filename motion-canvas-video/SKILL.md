@@ -129,8 +129,15 @@ Overrides at the end.
   render without touching the editor.
 - Animations ignore resolution changes, so lock the core frame (core §3.1)
   before writing scenes.
-- Not test-rendered yet by this repo. The first real run should confirm the RENDER selector,
-  the `.meta` settings path and the frame filename pattern, and fold fixes back in here.
+- Headless render verified 2026-12-19 (`examples/smoke/`): the RENDER
+  selector above matches exactly one button; a pre-seeded
+  `src/project.meta` pins size/fps/exporter (rendering fps defaults to
+  60 without it); frames land as `output/project/%06d.png`, zero-based
+  with an inclusive end frame. Playwright's Chromium download may stall
+  on some networks — `render.mjs` in the smoke project falls back to the
+  `@sparticuz/chromium` npm binary / `CHROME_PATH`. Kill the Vite
+  process group after rendering or port 9000 stays held. Do not add
+  `"type": "module"` to package.json (breaks the vite plugin interop).
 
 ## Overrides
 
