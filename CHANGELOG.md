@@ -4,6 +4,17 @@ All notable changes to the skills and the shared core are recorded here.
 Each skill carries a `version:` in its frontmatter, bumped with the core
 version it was synced against.
 
+## Unreleased — migration step 8 (QA + provenance backfill)
+
+- `shared/qa-template.md` extracted from CORE §4 and vendored into
+  every skill as `references/qa-template.md`; CORE §4 now points to it.
+- Filled example from the explainer smoke build:
+  `explainer-video/examples/smoke/qa.md` (+ `sources.md`, `assets.md`),
+  with unverified boxes left unticked and reasons stated (not listened
+  to, loudness not measured on final mux, CPS warnings present).
+- `sources.md`/`assets.md`/`qa.md` were already required deliverables
+  (core §3.7); the templates/example make that checkable for new builds.
+
 ## Unreleased — migration step 7 (editorial fixes)
 
 - Draft §5 items 1–13 applied to `editorial-explainer-short`: dot grid
