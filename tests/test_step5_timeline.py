@@ -345,7 +345,7 @@ def main() -> int:
     fake.setup()
     fake.at(0)
     fake.at(1)
-    window = fake.window(1)
+    window = fake.cue_window(1)
     fake.finish()
     check("Manim CueScene: at()/finish() land on cue starts and total",
           fake.sounds and fake.sounds[0].endswith("audio/intro.wav")

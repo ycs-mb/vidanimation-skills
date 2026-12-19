@@ -1,0 +1,11 @@
+# Build outputs and local environments (smoke builds, step 6)
+build/
+output/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+# Local-only assets (approved default): presenter poses, SFX, voice models
+public/poses/
+*.onnx
+voices-v1.0.bin

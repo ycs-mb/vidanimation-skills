@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 CORE_VERSION = "1.0.0"
-CORE_FILES = ["CORE.md", "timeline.schema.json", "tokens.json"]
+CORE_FILES = ["CORE.md", "timeline.schema.json", "tokens.json", "versions.md"]
 # Code vendored from tools/ (step 5): the audio builder, so a copied skill
 # folder can run the audio step without the repo.
 CODE_FILES = ["audio_builder.py"]

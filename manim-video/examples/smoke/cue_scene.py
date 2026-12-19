@@ -20,7 +20,7 @@ Usage in scenes.py:
         key = "intro"
         def construct(self):
             self.at(0)
-            self.play(Write(title), run_time=self.window(0))
+            self.play(Write(title), run_time=self.cue_window(0))
             self.at(1)
             ...
             self.finish()
@@ -84,7 +84,7 @@ class CueScene(Scene):
         if gap > 0:
             self.wait(gap)
 
-    def window(self, i: int) -> float:
+    def cue_window(self, i: int) -> float:
         """Seconds available from cue i until the next cue (or scene end):
         the budget a play() tied to line i must fit inside."""
         nxt = self.cues[i + 1] if i + 1 < len(self.cues) else self.total

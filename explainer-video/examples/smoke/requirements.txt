@@ -1,0 +1,9 @@
+# Tested 2026-12-19 (see shared/versions.md). pycairo builds from sdist:
+# needs system cairo headers (libcairo2-dev) + pkg-config.
+pycairo==1.29.2
+kokoro-onnx==0.6.1
+onnxruntime==1.32.0
+soundfile==0.14.0
+numpy==2.5.5
+Pillow==13.0.0
+jsonschema==4.10.3

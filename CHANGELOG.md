@@ -4,6 +4,28 @@ All notable changes to the skills and the shared core are recorded here.
 Each skill carries a `version:` in its frontmatter, bumped with the core
 version it was synced against.
 
+## Unreleased — migration step 6 (reference builds / smoke tests)
+
+- pycairo reference build in `explainer-video/examples/smoke/`
+  (`lib.py`/`scenes.py`/`build.py`/`script.py`), retiring the external
+  reference build. Rendered with real Kokoro audio: 7.879 s,
+  1920x1080@30, AAC + mov_text, contact sheet.
+- ManimGL smoke in `manim-video/examples/smoke/`: rendered 7.367 s
+  1920x1080@30 with narration (Xvfb, Tex-free). Fixed
+  `CueScene.window` -> `cue_window` (Scene.window shadowing) and builder
+  `--normalize` now gains per-scene WAVs with the shared gain.
+- Motion Canvas smoke in `motion-canvas-video/examples/smoke/`: first
+  headless render verified (151 frames, 5.033 s mux); RENDER selector,
+  `.meta` fps pinning and frame pattern confirmed and folded into the
+  skill.
+- Remotion editorial smoke in
+  `editorial-explainer-short/examples/smoke/`: rendered 1080x1920@30,
+  150 frames, 5.000 s (browser-executable fallback; default browser
+  download stalled on the smoke machine).
+- `shared/versions.md` records only measured versions, incl. Kokoro
+  model SHA-256s; vendored into every skill. `.gitignore` for build
+  outputs, node_modules, venvs and local-only assets.
+
 ## Unreleased — migration step 5 (unify script + timeline)
 
 - Added canonical `tools/audio_builder.py`: 3-tuple `SCENES`/`VOICES`

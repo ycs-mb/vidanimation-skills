@@ -1,0 +1,1 @@
+{"dependencies":{"@remotion/cli":"4.0.550","react":"18.3.1","react-dom":"18.3.1","remotion":"4.0.550"},"devDependencies":{"@types/react":"18.3.18","typescript":"5.9.3"},"name":"remotion-editorial-smoke","private":true,"scripts":{"render":"remotion render src/index.ts EditorialSmoke out/smoke.mp4 --codec=h264"},"version":"0.0.0"}
