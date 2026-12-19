@@ -34,9 +34,10 @@ replaces.
    - Two to four beats, one idea each
    - Payoff and a one-line close (no "like and subscribe" — core §3.2
      named exception)
-3. **Generate audio** per `references/CORE.md` §3.4 using the vertical
-   pacing profile, emitting the schema timeline (core §3.3) with word
-   timings labelled estimated when character-count split.
+3. **Generate audio** with the vendored builder:
+   `python references/audio_builder.py script.py --out-dir build --profile vertical`
+   (core §3.3–§3.4; word timings labelled estimated when
+   character-count split).
 4. **Draw scenes for the vertical frame** (core §3.1, safe zones §3.5):
    lay out top to bottom — title band (top 15%), visual (middle 55%),
    caption zone (bottom 30%, kept clear of the visual).
