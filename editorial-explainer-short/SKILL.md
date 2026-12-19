@@ -12,6 +12,18 @@ Use this skill whenever the user asks to create a high-retention vertical explai
 
 ---
 
+## Shared core and Overrides
+
+Format, script format, timeline, audio, captions/safe zones, encode,
+deliverables, sources/assets, dependency pinning, writing rules and QA are
+defined once in `references/CORE.md` (§3.1–§3.9, §4). This skill's
+deliberate differences are named overrides: the editorial paper palette and
+component geometry below (replacing core §3.6 base tokens), burned-in
+hinge-word captions (core §3.5 editorial variant), and the contrarian hook
+plus triple Save/Share/Comment CTA fenced to this skill (core §3.2
+exception). Internal inconsistencies in the geometry below are fixed in
+migration step 7; until then core safe zones (§3.5) win on conflict.
+
 ## 2. Core Visual & Layout DNA (9:16 Vertical — `1080x1920`)
 
 ### Safe-Zone 3-Zone Stack
@@ -31,7 +43,7 @@ Use this skill whenever the user asks to create a high-retention vertical explai
 
 ## 3. Design System Reference
 
-### Color Tokens
+### Color Tokens (named override of core §3.6 base tokens)
 | Role | Hex | Usage |
 | :--- | :--- | :--- |
 | **Paper Canvas** | `#F7F5F0` | Warm off-white background |
