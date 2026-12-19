@@ -1,11 +1,13 @@
 ---
 name: "explainer-video"
-description: "Make a narrated explainer video (1080p MP4) with animated infographics, a voiceover and captions for a tool, project, spec or idea."
+description: "Make a narrated 2–5 min landscape (1920x1080) explainer video with animated infographics, Kokoro voiceover and captions for a tool, project, spec or idea. Default factual video; not for architecture-first walkthroughs (system-design-video), character stories (story-video), scored comparisons (compare-video), vertical shorts (vertical-short / editorial-explainer-short), or maths/transform-led pieces (manim-video)."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Explainer video with infographics and voice
 
-Use this when Yash asks for an explainer, walkthrough or overview video of a tool, system, spec, plan or idea. The output is a 2 to 5 minute 1920x1080, 30 fps MP4 with animated infographic scenes, a local text-to-speech narration, burned-in timing from the audio and an English subtitle track.
+Use this when Yash asks for an explainer, walkthrough or overview video of a tool, spec, plan or idea. The output is a 2 to 5 minute 1920x1080, 30 fps MP4 with animated infographic scenes, a local text-to-speech narration, burned-in timing from the audio and an English subtitle track.
 
 The reference build is the AI Brain explainer (pycairo + ffmpeg + Kokoro TTS): script.py holds the narration, scenes.py draws each scene, lib.py is the drawing toolkit, build.py synthesizes audio and renders. Reuse that structure.
 

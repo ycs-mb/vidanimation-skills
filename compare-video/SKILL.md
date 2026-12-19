@@ -1,6 +1,8 @@
 ---
 name: compare-video
-description: Make a narrated comparison or decision video (1080p MP4) that puts two to four options, tools or versions side by side with animated scorecards and a clear recommendation.
+description: "Make a narrated 2–4 min landscape comparison/decision video putting 2–4 options side by side with weighted criteria, animated scorecards, sourced facts and a recommendation. Not for single-option reviews or pros/cons without a decision (explainer-video), more than 4 options, or unscored claims (no source, no score)."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Comparison and decision video

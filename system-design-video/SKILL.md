@@ -1,6 +1,8 @@
 ---
 name: system-design-video
-description: Make a narrated system design video (1080p MP4) that walks through an architecture: components, data flow, sequences, failure paths and trade-offs.
+description: "Make a narrated 3–6 min landscape system design video: components, data flow, sequence diagrams, failure paths and trade-offs. Use when architecture carries the video; not for general product overviews (explainer-video), maths/algorithm animation (manim-video), or vertical format (vertical-short primary, this as modifier)."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # System design video
