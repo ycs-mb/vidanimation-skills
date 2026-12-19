@@ -1,6 +1,8 @@
 ---
 name: manim-video
-description: Make a narrated 3Blue1Brown-style animated video (1080p MP4) with 3b1b's ManimGL engine, timed to a Kokoro voiceover, for math, algorithms, signals, data flow or any idea that benefits from precise motion.
+description: "Make a narrated 1–5 min landscape 3Blue1Brown-style video with ManimGL (3b1b/manim, never ManimCommunity), timed to a Kokoro voiceover, for maths, algorithms, signals, graphs and transforms. Not for UI mockups or code typing/highlighting (motion-canvas-video), character stories (story-video), or infographic-card explainers (explainer-video)."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Manim video (ManimGL from 3b1b/manim)

@@ -1,6 +1,8 @@
 ---
 name: story-video
-description: Make an animated storytelling video (1080p MP4) with original characters, scenes and multi-voice narration that tells the story of a tool, idea or concept.
+description: "Make a 1–4 min landscape animated story video with original characters and a Kokoro voice per character, telling the story of a tool, idea or concept. Use only for character-led arcs; not for factual walkthroughs (explainer-video), known/look-alike characters (never), or vertical format (vertical-short primary, this as modifier)."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Animated story video with characters

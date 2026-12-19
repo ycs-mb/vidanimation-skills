@@ -1,6 +1,8 @@
 ---
 name: editorial-explainer-short
-description: End-to-end agent skill for scripting, storyboarding, and generating 9:16 editorial explainer Shorts (60–90s) featuring a tactile dot-grid paper aesthetic, neo-brutalist vector metaphors, kinetic crimson-serif captions, and a 6-pose illustrated presenter avatar.
+description: "Make a 60–90 s vertical (9:16, 1080x1920) editorial explainer Short in Remotion: dot-grid paper, neo-brutalist metaphors, crimson-serif hinge-word captions, saveable prompt cards and a 6-pose presenter. Only when that style, presenter or Remotion is explicitly asked for; not the default short (vertical-short), not landscape, not for character stories or architecture walkthroughs."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Agent Skill: `editorial-explainer-short`

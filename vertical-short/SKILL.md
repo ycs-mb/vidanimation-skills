@@ -1,6 +1,8 @@
 ---
 name: vertical-short
-description: Make a 60 to 90 second vertical (9:16, 1080x1920) narrated short of any explainer, system design, story or comparison video, for sharing on mobile.
+description: "Make a generic 60–90 s vertical (9:16, 1080x1920) narrated short with burned-in word-highlight captions, of any explainer, system design, story or comparison. The default short; not when the editorial dot-grid/presenter/Remotion style is asked for (editorial-explainer-short), and not for landscape or over-90-second videos."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Vertical short

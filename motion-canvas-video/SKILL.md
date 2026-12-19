@@ -1,6 +1,8 @@
 ---
 name: motion-canvas-video
-description: Make a narrated vector-animation video (1080p MP4) with Motion Canvas (TypeScript generators), timed to a Kokoro voiceover, for explainers, diagrams, code walkthroughs and UI-style motion.
+description: "Make a narrated landscape vector-animation video with Motion Canvas (TypeScript generators), timed to a Kokoro voiceover, for diagrams that build, code walkthroughs and UI-style motion. Not for heavy maths, equations or transforms (manim-video), character stories (story-video), or when Manim/Remotion/editorial style was named."
+version: "1.0.0"
+core_version: "1.0.0"
 ---
 
 # Motion Canvas Video
